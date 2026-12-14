@@ -38,7 +38,7 @@ h1 em,.eyebrow,.text-link{color:#f4c542}.primary{background:linear-gradient(135d
 <section class="stats" aria-label="Статистика обучения"><div class="stat"><strong id="statDone">0</strong><span>уроков пройдено</span></div><div class="stat"><strong id="statTotal">6</strong><span>уроков в академии</span></div><div class="stat"><strong id="statPercent">0%</strong><span>общий прогресс</span></div></section>
 <section id="lessons">
  <div class="section-head"><div><h2>Тренировочные модули</h2><p>Выбери навык и двигайся шаг за шагом</p></div><a class="text-link" href="#progress">Мой прогресс ↗</a></div>
- <div class="filters" role="group" aria-label="Фильтр уроков"><button class="filter active" data-filter="all">Все уроки</button><button class="filter" data-filter="build">Строительство</button><button class="filter" data-filter="edit">Редактирование</button><button class="filter" data-filter="fight">Тактика</button></div>
+ <div class="filters" role="group" aria-label="Категории уроков"><button class="filter active" data-filter="build">Строительство</button><button class="filter" data-filter="edit">Редактирование</button><button class="filter" data-filter="fight">Тактика</button></div>
  <div class="lessons" id="lessonGrid"></div>
 </section>
 <section class="progress-panel" id="progress">
@@ -74,9 +74,9 @@ const lessons=[
 const categoryNames={build:'Строительство',edit:'Редактирование',fight:'Тактика'};
 let completed=JSON.parse(localStorage.getItem('ba_completed')||'[]');
 let activeLesson=null;
-function renderLessons(filter='all'){
+function renderLessons(filter='build'){
  const grid=document.getElementById('lessonGrid');
- const visible=lessons.filter(l=>filter==='all'||l.category===filter);
+ const visible=lessons.filter(l=>l.category===filter);
  const lessonImages={
  walls:'https://cdn-0001.qstv.on.epicgames.com/yomsONVzLSCayVPjfg/image/landscape_comp.jpeg',
  ramp:'https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/cda4e775-8524-4de7-8c8d-70f54e6b019b/landscape/thumb/thumb-0000000000-1920x1080.jpg',
@@ -120,7 +120,7 @@ function closeModal(){document.getElementById('modal').classList.remove('show')}
 document.getElementById('completeBtn').addEventListener('click',()=>{if(!activeLesson||completed.includes(activeLesson.id))return;completed.push(activeLesson.id);localStorage.setItem('ba_completed',JSON.stringify(completed));renderLessons(document.querySelector('.filter.active').dataset.filter);updateProgress();closeModal()});
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderLessons(b.dataset.filter)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-renderLessons();updateProgress();
+renderLessons('build');updateProgress();
 </script>
 </body>
 </html>
