@@ -22,6 +22,17 @@ h1 em,.eyebrow,.text-link{color:#f4c542}.primary{background:linear-gradient(135d
 .lesson-visual{height:158px;display:block;background:#17130f;position:relative}.lesson-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#08090dd9 0%,#08090d12 70%);pointer-events:none}.lesson-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;transition:transform .35s;filter:saturate(1.05) contrast(1.06)}.lesson:hover .lesson-photo{transform:scale(1.06)}.lesson:nth-child(3n+2) .lesson-photo{object-position:center 34%}.lesson:nth-child(3n) .lesson-photo{object-position:center 60%}
 .lesson-visual .level{background:#15110bd9;color:#ffe7a4;border:1px solid #f4c54255}.visual-caption{position:absolute;z-index:2;right:12px;bottom:11px;color:#fff2cf;font-size:9px;font-weight:950;letter-spacing:1.6px;text-shadow:0 2px 6px #000}.lesson{background:linear-gradient(180deg,#1b1b1d,#141518);border-color:#ffffff18}.lesson:hover{border-color:#f4c54299;box-shadow:0 15px 34px #0007}.lesson h3{color:#fff8ed}.tip-card{background:linear-gradient(120deg,#382717,#1c1b19);border-color:#f4c54233}
 .hero-art:before,.hero-art:after{display:none}.art-label,.build-stack,.crosshair,.tile{display:none!important}@media(max-width:580px){.hero-art{min-height:250px}.lesson-visual{height:145px}}
+
+/* TRAINING ACADEMY UPDATE */
+.training-dashboard{display:grid;grid-template-columns:1.15fr .85fr;gap:15px;margin:22px 0}
+.dashboard-card,.mode-card{background:linear-gradient(135deg,#24201a,#171719);border:1px solid #f4c54233;border-radius:18px;padding:20px}
+.dashboard-card h3,.mode-card h3{margin:8px 0;font-size:17px}.dashboard-card p,.mode-card p{color:var(--muted);font-size:12px;line-height:1.6;margin:0}
+.xp-line{display:flex;align-items:center;justify-content:space-between;gap:12px}.xp-line strong{color:#f4c542;font-size:22px}.xp-track{height:8px;border-radius:20px;background:#ffffff13;margin:13px 0 8px;overflow:hidden}.xp-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#bd791c,#ffe28a);border-radius:20px;transition:width .25s}
+.achievement-list{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.achievement{border:1px solid #f4c54245;border-radius:9px;padding:7px 9px;color:#ffe5a0;font-size:10px;font-weight:800}.achievement.locked{border-color:#ffffff18;color:#777;background:#ffffff05}
+.daily-card{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:16px 0;background:linear-gradient(110deg,#3b2b18,#1a1917);border:1px solid #e8b44a55;border-radius:18px;padding:18px 20px}.daily-card small{color:#f4c542;font-size:10px;letter-spacing:1.5px;font-weight:900}.daily-card h3{margin:6px 0;font-size:17px}.daily-card p{margin:0;color:var(--muted);font-size:12px}.daily-card .btn{white-space:nowrap}
+.modes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0 35px}.mode-card{position:relative;overflow:hidden;min-height:145px}.mode-card:after{content:attr(data-mark);position:absolute;right:13px;top:3px;color:#f4c54214;font-size:64px;font-weight:1000}.mode-card small{color:#f4c542;letter-spacing:1.3px;font-size:9px;font-weight:900}.mode-card a{display:inline-block;margin-top:12px;color:#f4c542;font-size:11px;font-weight:850;text-decoration:none}
+.modal-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.tool-box{background:#ffffff08;border:1px solid #ffffff13;border-radius:13px;padding:13px}.tool-box small{color:#f4c542;font-size:9px;letter-spacing:1px;font-weight:900}.timer-display{font-size:28px;font-weight:950;letter-spacing:1px;margin:6px 0}.tool-actions{display:flex;gap:6px;flex-wrap:wrap}.tool-actions button,.tool-select{border:1px solid #ffffff20;background:#ffffff0b;color:#fff4dc;border-radius:8px;padding:7px 9px;font-size:10px;font-weight:800}.tool-select{margin-top:8px;width:100%}.tool-box p{font-size:10px;margin:5px 0 0!important}.modal-video{display:inline-flex;align-items:center;gap:7px;color:#f4c542;font-size:12px;font-weight:850;text-decoration:none;margin:3px 0 12px}
+@media(max-width:700px){.training-dashboard{grid-template-columns:1fr}.modes-grid{grid-template-columns:1fr}.daily-card{align-items:flex-start;flex-direction:column}.modal-tools{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -41,13 +52,31 @@ h1 em,.eyebrow,.text-link{color:#f4c542}.primary{background:linear-gradient(135d
  <div class="filters" role="group" aria-label="Категории уроков"><button class="filter active" data-filter="build">Строительство</button><button class="filter" data-filter="edit">Редактирование</button><button class="filter" data-filter="fight">Тактика</button></div>
  <div class="lessons" id="lessonGrid"></div>
 </section>
+
+<section class="training-dashboard" aria-label="Уровень и достижения">
+ <div class="dashboard-card"><div class="eyebrow">ТВОЙ РАНГ</div><div class="xp-line"><h3 id="rankName">Новичок</h3><strong><span id="xpTotal">0</span> XP</strong></div><div class="xp-track"><span id="xpFill"></span></div><p id="xpHint">Пройди уроки, чтобы получать опыт и открывать новые ранги. За каждый завершённый урок начисляется 25 XP.</p><div class="achievement-list" id="achievementList"></div></div>
+ <div class="dashboard-card"><div class="eyebrow">ПЕРСОНАЛЬНЫЕ РЕЗУЛЬТАТЫ</div><h3>Тренируйся и улучшай рекорды</h3><p>В каждом уроке можно запускать таймер, считать попытки и сохранять лучшее время на этом устройстве.</p><div class="achievement-list"><span class="achievement">⏱ Таймер</span><span class="achievement">♛ Личный рекорд</span><span class="achievement">🎮 Выбор управления</span></div></div>
+</section>
+<section class="daily-card"><div><small>ЗАДАНИЕ ДНЯ • +25 XP ЗА УРОК</small><h3 id="dailyTitle">Загрузка задания…</h3><p id="dailyDescription">Каждый день новое упражнение.</p></div><button class="btn primary" id="dailyButton" onclick="openDailyLesson()">Начать задание →</button></section>
+<div class="section-head"><div><h2>Игровые режимы для практики</h2><p>Дополнительные форматы тренировок в Fortnite</p></div></div>
+<section class="modes-grid">
+ <article class="mode-card" data-mark="BOX"><small>БЛИЖНИЙ БОЙ</small><h3>Box Fight</h3><p>Тренируй редактирование, контроль стен и принятие решений в ограниченном пространстве.</p><a href="https://www.youtube.com/results?search_query=Fortnite+Box+Fight+practice" target="_blank" rel="noopener">Найти тренировки ↗</a></article>
+ <article class="mode-card" data-mark="ZONE"><small>ПОЗИЦИОНИРОВАНИЕ</small><h3>Zone Wars</h3><p>Практикуй перемещение, туннели и выживание при сужении безопасной зоны.</p><a href="https://www.youtube.com/results?search_query=Fortnite+Zone+Wars+practice" target="_blank" rel="noopener">Найти тренировки ↗</a></article>
+ <article class="mode-card" data-mark="FREE"><small>СВОБОДНАЯ ПРАКТИКА</small><h3>Free Build</h3><p>Повторяй связки строительства без давления соперника и оттачивай механику.</p><a href="https://www.youtube.com/results?search_query=Fortnite+Free+Build+practice" target="_blank" rel="noopener">Найти тренировки ↗</a></article>
+</section>
 <section class="progress-panel" id="progress">
  <div class="progress-card"><div class="progress-top"><h3>Твой прогресс</h3><strong id="progressLabel">0 / 6</strong></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-note" id="progressNote">Пройди первый урок, чтобы начать свой путь.</div></div>
  <div class="tip-card" id="about"><small>СОВЕТ ТРЕНЕРА</small><h3>Сначала точность, потом скорость.</h3><p>Не пытайся сразу повторять сложные комбинации. Отработай каждое движение отдельно, а затем соединяй элементы в связки.</p></div>
 </section>
 </main>
 <footer class="shell footer"><span>© 2026 Build Academy. Учись, тренируйся, прогрессируй.</span><span>Фанатский обучающий проект. Не связан с Epic Games.</span></footer>
-<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-top"><span class="eyebrow">УРОК АКАДЕМИИ</span><button class="close" onclick="closeModal()" aria-label="Закрыть">×</button></div><h2 id="modalTitle"></h2><p id="modalDescription"></p><ul id="modalSteps"></ul><div class="actions"><button class="btn primary" id="completeBtn">Отметить урок пройденным ✓</button><button class="btn secondary" onclick="closeModal()">Позже</button></div></div></div>
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-top"><span class="eyebrow">УРОК АКАДЕМИИ</span><button class="close" onclick="closeModal()" aria-label="Закрыть">×</button></div><h2 id="modalTitle"></h2><p id="modalDescription"></p><ul id="modalSteps"></ul>
+<div class="modal-tools">
+ <div class="tool-box"><small>ТАЙМЕР ТРЕНИРОВКИ</small><div class="timer-display" id="timerDisplay">00:00.0</div><div class="tool-actions"><button type="button" onclick="startAttempt()">▶ Старт</button><button type="button" onclick="pauseAttempt()">Ⅱ Пауза</button><button type="button" onclick="finishAttempt()">✓ Результат</button></div><p id="timerStatus">Нажми «Старт», чтобы начать попытку.</p></div>
+ <div class="tool-box"><small>ТВОЯ СТАТИСТИКА</small><div class="timer-display" id="attemptCount">0</div><p>попыток в этом уроке</p><p id="bestTime">Лучшее время: —</p><label for="controlType" style="display:block;margin-top:8px;font-size:10px;color:#f4c542;font-weight:900">УПРАВЛЕНИЕ</label><select class="tool-select" id="controlType" onchange="saveControlType()"><option value="keyboard">Клавиатура и мышь</option><option value="controller">Геймпад</option></select><p id="controlHint">Строй: Q • Редактировать: G (пример раскладки)</p></div>
+</div>
+<a class="modal-video" id="videoSearch" href="#" target="_blank" rel="noopener">▶ Найти видеоурок по этой технике ↗</a>
+<div class="actions"><button class="btn primary" id="completeBtn">Отметить урок пройденным ✓</button><button class="btn secondary" onclick="closeModal()">Позже</button></div></div></div>
 <script>
 const lessons=[
 {id:'walls',category:'build',icon:'wall',level:'Начальный',time:'8 мин',title:'Основы строительства',description:'Научись быстро ставить стены, полы, лестницы и крыши.',steps:['Открой творческий режим и выбери свободную площадку.','Потренируйся ставить стену перед собой.','Добавь пол и лестницу, повтори комбинацию несколько раз.','Собери простую защитную коробку из четырёх стен и крыши.']},
@@ -74,6 +103,37 @@ const lessons=[
 const categoryNames={build:'Строительство',edit:'Редактирование',fight:'Тактика'};
 let completed=JSON.parse(localStorage.getItem('ba_completed')||'[]');
 let activeLesson=null;
+let timerSeconds=0,timerInterval=null,attempts=0;
+const dailyKey=new Date().toISOString().slice(0,10);
+function xpValue(){return completed.length*25}
+function updateAcademy(){
+ const xp=xpValue(),rank=xp>=400?'Легенда строительства':xp>=200?'Мастер':xp>=75?'Опытный игрок':'Новичок';
+ const next= xp>=400?400:xp>=200?400:xp>=75?200:75;
+ const prev=xp>=400?200:xp>=200?75:xp>=75?0:0;
+ document.getElementById('xpTotal').textContent=xp;
+ document.getElementById('rankName').textContent=rank;
+ document.getElementById('xpFill').style.width=Math.min(100,((xp-prev)/(next-prev||1))*100)+'%';
+ document.getElementById('xpHint').textContent=xp>=400?'Ты достиг высшего ранга академии! Продолжай улучшать личные рекорды.':'Ещё '+Math.max(0,next-xp)+' XP до следующего ранга.';
+ const badges=[['Первый шаг',completed.length>=1],['Строитель',completed.filter(id=>lessons.find(l=>l.id===id)?.category==='build').length>=5],['Мастер редактирования',completed.filter(id=>lessons.find(l=>l.id===id)?.category==='edit').length>=3],['Тактик',completed.filter(id=>lessons.find(l=>l.id===id)?.category==='fight').length>=3],['Полная академия',completed.length>=lessons.length]];
+ document.getElementById('achievementList').innerHTML=badges.map(([name,ok])=>'<span class="achievement '+(ok?'':'locked')+'">'+(ok?'🏆 ':'🔒 ')+name+'</span>').join('');
+}
+function setupDaily(){
+ const index=Math.floor(new Date(dailyKey).getTime()/86400000)%lessons.length;
+ const lesson=lessons[index];
+ document.getElementById('dailyTitle').textContent=lesson.title;
+ document.getElementById('dailyDescription').textContent=completed.includes(lesson.id)?'Задание уже выполнено. Можешь повторить его и улучшить рекорд.':lesson.description;
+ document.getElementById('dailyButton').textContent=completed.includes(lesson.id)?'Повторить задание ↗':'Начать задание →';
+ window.dailyLessonId=lesson.id;
+}
+function openDailyLesson(){openLesson(window.dailyLessonId)}
+function timerText(value){const m=Math.floor(value/60),s=Math.floor(value%60),d=Math.floor((value%1)*10);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+d}
+function timerTick(){timerSeconds+=.1;document.getElementById('timerDisplay').textContent=timerText(timerSeconds)}
+function startAttempt(){if(!activeLesson)return;if(!timerInterval){attempts++;document.getElementById('attemptCount').textContent=attempts;timerInterval=setInterval(timerTick,100);document.getElementById('timerStatus').textContent='Идёт попытка…';}}
+function pauseAttempt(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;document.getElementById('timerStatus').textContent='Пауза. Можно продолжить или сохранить результат.'}}
+function finishAttempt(){if(!activeLesson||attempts===0)return;pauseAttempt();const key='ba_record_'+activeLesson.id;const previous=Number(localStorage.getItem(key)||0);const score=Math.max(1,Math.round(timerSeconds*10)/10);if(!previous||score<previous){localStorage.setItem(key,String(score));document.getElementById('bestTime').textContent='Лучшее время: '+timerText(score);document.getElementById('timerStatus').textContent='Новый личный рекорд!';}else{document.getElementById('timerStatus').textContent='Попытка сохранена. Продолжай улучшать результат!';}timerSeconds=0;document.getElementById('timerDisplay').textContent='00:00.0';}
+function resetAttempt(){if(timerInterval)clearInterval(timerInterval);timerInterval=null;timerSeconds=0;attempts=0}
+function saveControlType(){const type=document.getElementById('controlType').value;localStorage.setItem('ba_control_type',type);document.getElementById('controlHint').textContent=type==='controller'?'Геймпад: используй назначенные в Fortnite кнопки строительства и редактирования.':'Клавиатура: проверь свои назначения клавиш в настройках Fortnite.'}
+
 function renderLessons(filter='build'){
  const grid=document.getElementById('lessonGrid');
  const visible=lessons.filter(l=>l.category===filter);
@@ -109,6 +169,14 @@ function updateProgress(){
 }
 function openLesson(id){
  activeLesson=lessons.find(l=>l.id===id);if(!activeLesson)return;
+ resetAttempt();
+ document.getElementById('timerDisplay').textContent='00:00.0';
+ document.getElementById('attemptCount').textContent='0';
+ document.getElementById('timerStatus').textContent='Нажми «Старт», чтобы начать попытку.';
+ const savedRecord=Number(localStorage.getItem('ba_record_'+id)||0);
+ document.getElementById('bestTime').textContent=savedRecord?'Лучшее время: '+timerText(savedRecord):'Лучшее время: —';
+ document.getElementById('controlType').value=localStorage.getItem('ba_control_type')||'keyboard';saveControlType();
+ document.getElementById('videoSearch').href='https://www.youtube.com/results?search_query='+encodeURIComponent('Fortnite '+activeLesson.title+' tutorial');
  document.getElementById('modalTitle').textContent=activeLesson.title;
  document.getElementById('modalDescription').textContent=activeLesson.description+' Пройди шаги в игре и возвращайся сюда, чтобы отметить результат.';
  document.getElementById('modalSteps').innerHTML=activeLesson.steps.map(s=>'<li>'+s+'</li>').join('');
@@ -116,11 +184,11 @@ function openLesson(id){
  document.getElementById('completeBtn').disabled=completed.includes(id);document.getElementById('completeBtn').style.opacity=completed.includes(id)?'.55':'1';
  document.getElementById('modal').classList.add('show');
 }
-function closeModal(){document.getElementById('modal').classList.remove('show')}
-document.getElementById('completeBtn').addEventListener('click',()=>{if(!activeLesson||completed.includes(activeLesson.id))return;completed.push(activeLesson.id);localStorage.setItem('ba_completed',JSON.stringify(completed));renderLessons(document.querySelector('.filter.active').dataset.filter);updateProgress();closeModal()});
+function closeModal(){pauseAttempt();document.getElementById('modal').classList.remove('show')}
+document.getElementById('completeBtn').addEventListener('click',()=>{if(!activeLesson||completed.includes(activeLesson.id))return;completed.push(activeLesson.id);localStorage.setItem('ba_completed',JSON.stringify(completed));renderLessons(document.querySelector('.filter.active').dataset.filter);updateProgress();updateAcademy();setupDaily();closeModal()});
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderLessons(b.dataset.filter)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-renderLessons('build');updateProgress();
+renderLessons('build');updateProgress();updateAcademy();setupDaily();
 </script>
 </body>
 </html>
