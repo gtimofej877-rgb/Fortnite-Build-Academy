@@ -33,6 +33,32 @@ h1 em,.eyebrow,.text-link{color:#f4c542}.primary{background:linear-gradient(135d
 .modes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0 35px}.mode-card{position:relative;overflow:hidden;min-height:145px}.mode-card:after{content:attr(data-mark);position:absolute;right:13px;top:3px;color:#f4c54214;font-size:64px;font-weight:1000}.mode-card small{color:#f4c542;letter-spacing:1.3px;font-size:9px;font-weight:900}.mode-card a{display:inline-block;margin-top:12px;color:#f4c542;font-size:11px;font-weight:850;text-decoration:none}
 .modal-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.tool-box{background:#ffffff08;border:1px solid #ffffff13;border-radius:13px;padding:13px}.tool-box small{color:#f4c542;font-size:9px;letter-spacing:1px;font-weight:900}.timer-display{font-size:28px;font-weight:950;letter-spacing:1px;margin:6px 0}.tool-actions{display:flex;gap:6px;flex-wrap:wrap}.tool-actions button,.tool-select{border:1px solid #ffffff20;background:#ffffff0b;color:#fff4dc;border-radius:8px;padding:7px 9px;font-size:10px;font-weight:800}.tool-select{margin-top:8px;width:100%}.tool-box p{font-size:10px;margin:5px 0 0!important}.modal-video{display:inline-flex;align-items:center;gap:7px;color:#f4c542;font-size:12px;font-weight:850;text-decoration:none;margin:3px 0 12px}
 @media(max-width:700px){.training-dashboard{grid-template-columns:1fr}.modes-grid{grid-template-columns:1fr}.daily-card{align-items:flex-start;flex-direction:column}.modal-tools{grid-template-columns:1fr 1fr}}
+
+/* VISUAL STEP-BY-STEP LESSON PLAYER */
+.modal{width:min(920px,100%);max-height:92vh;overflow-y:auto;scrollbar-color:#9c762b #171717}
+.tutorial-intro{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0}
+.tutorial-tag{font-size:10px;font-weight:900;letter-spacing:1px;color:#f4c542;border:1px solid #f4c54255;border-radius:20px;padding:7px 10px}
+.tutorial-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(250px,.9fr);gap:15px;margin:14px 0}
+.diagram-card{background:radial-gradient(circle at 50% 40%,#3a3020,#171719 72%);border:1px solid #f4c54244;border-radius:16px;min-height:260px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:12px}
+.diagram-card svg{width:100%;height:auto;max-height:290px;display:block}
+.diagram-caption{font-size:10px;color:#ffe4a0;text-align:center;letter-spacing:1px;font-weight:900;margin-top:5px}
+.step-instruction{background:#211e19;border:1px solid #ffffff17;border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:center}
+.step-number{color:#f4c542;font-size:10px;letter-spacing:1.5px;font-weight:950}
+.step-instruction h3{font-size:21px;margin:9px 0}
+.step-instruction p{font-size:13px;line-height:1.7;color:#e4ddd1;margin:0}
+.coach-tip{border-left:3px solid #f4c542;background:#f4c54210;padding:10px 12px;border-radius:0 10px 10px 0;margin-top:13px;font-size:11px;line-height:1.6;color:#e9d8b7}
+.step-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}
+.step-controls button{border:1px solid #f4c54255;background:#211e19;color:#ffe6a6;border-radius:10px;padding:10px 14px;font-weight:850;font-size:12px}
+.step-controls button:disabled{opacity:.35;cursor:not-allowed}
+.step-dots{display:flex;gap:6px;justify-content:center;flex:1}
+.step-dot{width:9px;height:9px;border-radius:50%;background:#ffffff2b;border:0;padding:0}
+.step-dot.active{background:#f4c542;box-shadow:0 0 0 4px #f4c54222}
+.tutorial-checklist{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.tutorial-checklist span{font-size:10px;color:#d9cdb9;background:#ffffff09;border:1px solid #ffffff13;border-radius:8px;padding:7px 9px}
+.tutorial-video{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#211e19;border:1px solid #f4c54244;border-radius:13px;padding:13px 15px;margin:14px 0}
+.tutorial-video p{font-size:11px;color:#bdb2a2;margin:3px 0 0}
+.tutorial-video a{color:#f4c542;font-weight:900;font-size:11px;text-decoration:none;white-space:nowrap}
+@media(max-width:680px){.tutorial-layout{grid-template-columns:1fr}.diagram-card{min-height:210px}.step-instruction h3{font-size:18px}.modal{padding:17px}.tutorial-video{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -70,7 +96,15 @@ h1 em,.eyebrow,.text-link{color:#f4c542}.primary{background:linear-gradient(135d
 </section>
 </main>
 <footer class="shell footer"><span>© 2026 Build Academy. Учись, тренируйся, прогрессируй.</span><span>Фанатский обучающий проект. Не связан с Epic Games.</span></footer>
-<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-top"><span class="eyebrow">УРОК АКАДЕМИИ</span><button class="close" onclick="closeModal()" aria-label="Закрыть">×</button></div><h2 id="modalTitle"></h2><p id="modalDescription"></p><ul id="modalSteps"></ul>
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-top"><span class="eyebrow">УРОК АКАДЕМИИ</span><button class="close" onclick="closeModal()" aria-label="Закрыть">×</button></div><h2 id="modalTitle"></h2><p id="modalDescription"></p><ul id="modalSteps" style="display:none"></ul>
+<div class="tutorial-intro"><span class="tutorial-tag" id="tutorialCategory">ПРАКТИЧЕСКИЙ УРОК</span><span class="tutorial-tag" id="tutorialDuration">10 МИНУТ</span></div>
+<div class="tutorial-layout">
+ <div class="diagram-card"><div id="tutorialDiagram"></div><div class="diagram-caption" id="diagramCaption">СХЕМА ПОСТРОЙКИ • ВИД СБОКУ</div></div>
+ <div class="step-instruction"><span class="step-number" id="stepNumber">ШАГ 1 ИЗ 4</span><h3 id="stepTitle">Подготовься</h3><p id="stepDetail"></p><div class="coach-tip" id="stepTip"></div></div>
+</div>
+<div class="step-controls"><button type="button" id="prevStep" onclick="changeTutorialStep(-1)">← Назад</button><div class="step-dots" id="stepDots"></div><button type="button" id="nextStep" onclick="changeTutorialStep(1)">Далее →</button></div>
+<div class="tutorial-checklist"><span>✓ Сначала повторяй медленно</span><span>✓ Следи за направлением камеры</span><span>✓ Повтори связку 5–10 раз</span></div>
+<div class="tutorial-video"><div><strong>Хочешь увидеть движение в игре?</strong><p>Открой подборку видео по этой конкретной технике.</p></div><a id="videoSearch" href="#" target="_blank" rel="noopener">▶ Смотреть видео ↗</a></div>
 <div class="modal-tools">
  <div class="tool-box"><small>ТАЙМЕР ТРЕНИРОВКИ</small><div class="timer-display" id="timerDisplay">00:00.0</div><div class="tool-actions"><button type="button" onclick="startAttempt()">▶ Старт</button><button type="button" onclick="pauseAttempt()">Ⅱ Пауза</button><button type="button" onclick="finishAttempt()">✓ Результат</button></div><p id="timerStatus">Нажми «Старт», чтобы начать попытку.</p></div>
  <div class="tool-box"><small>ТВОЯ СТАТИСТИКА</small><div class="timer-display" id="attemptCount">0</div><p>попыток в этом уроке</p><p id="bestTime">Лучшее время: —</p><label for="controlType" style="display:block;margin-top:8px;font-size:10px;color:#f4c542;font-weight:900">УПРАВЛЕНИЕ</label><select class="tool-select" id="controlType" onchange="saveControlType()"><option value="keyboard">Клавиатура и мышь</option><option value="controller">Геймпад</option></select><p id="controlHint">Строй: Q • Редактировать: G (пример раскладки)</p></div>
@@ -167,8 +201,68 @@ function updateProgress(){
  document.getElementById('progressLabel').textContent=done+' / '+lessons.length;document.getElementById('progressFill').style.width=pct+'%';
  document.getElementById('progressNote').textContent=done===lessons.length?'Отличная работа! Ты прошёл все доступные уроки.':done?'Продолжай в том же духе — следующий навык уже ждёт.':'Пройди первый урок, чтобы начать свой путь.';
 }
+
+let tutorialStep=0;
+function tutorialDetail(lesson,index){
+ const base=lesson.steps[index]||lesson.description;
+ const category=lesson.category;
+ const common=category==='edit'
+  ? ['Смотри на сетку редактирования стены или пола. Выбирай только нужные клетки, затем обязательно подтверждай изменение.','Держи прицел на нужной детали постройки. Не отпускай режим редактирования раньше, чем выделишь все клетки.','После подтверждения сразу проверь, что открылся именно нужный проём и персонаж может пройти.','Сбрось постройку и повтори движение. Сначала добейся чистого выполнения, а скорость добавляй постепенно.']
+  : category==='fight'
+  ? ['Перед началом убедись, что рядом есть тренировочная цель или безопасная площадка. Не пытайся выполнять всю комбинацию сразу.','Займи ближайшую клетку постройки и проверь, какие стороны остаются открытыми. Ставь элементы последовательно.','Переведи прицел на следующую нужную клетку и продолжай комбинацию, не теряя контроль над собственной защитой.','Повтори последовательность с другой стороны. После каждого повтора оцени, где соперник мог бы выйти.']
+  : ['Встань на ровную площадку, выбери строительный режим и посмотри прямо в сторону, куда собираешься двигаться.','Размести указанный элемент перед персонажем. Убедись, что призрак постройки подсвечен и элемент можно поставить.','Добавь следующий элемент, не меняя резко направление камеры. Сохраняй одинаковый ритм между нажатиями.','Повтори связку сначала медленно. Когда все элементы ставятся без ошибок, постепенно увеличивай скорость.'];
+ const tips=category==='edit'
+  ? ['Не начинай с быстрых движений: сначала запомни форму выделения.','Частая ошибка — выделить лишнюю клетку или забыть подтвердить изменение.','Проверь, что редактируешь свою постройку, а не чужую.','Если ошибся, сбрось деталь и начни шаг заново.']
+  : category==='fight'
+  ? ['Не открывайся сразу с нескольких сторон.','Не ставь элементы вслепую: контролируй положение цели.','Оставляй себе путь отхода и укрытие.','Лучше чистая комбинация, чем быстрая, но незаконченная.']
+  : ['Не смотри в пол: держи камеру на уровне следующего элемента.','Не пытайся строить слишком далеко от персонажа.','Если элемент не ставится, проверь дистанцию и угол прицела.','Скорость приходит после повторения правильного движения.'];
+ const titles=['Подготовка и позиция','Первое действие','Продолжение комбинации','Повторение и проверка'];
+ return {detail:base+' '+common[index],tip:tips[index],title:titles[index]};
+}
+function tutorialDiagram(lesson,index){
+ const gold='#f4c542',dim='#786447',bright='#ffe49a',blue='#6f879b';
+ const piece=(x,y,w,h,color,label)=>'<g><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+color+'" fill-opacity=".24" stroke="'+color+'" stroke-width="3"/><path d="M'+x+' '+y+'l'+w+' '+h+' M'+(x+w)+' '+y+'l-'+w+' '+h+'" stroke="'+color+'" stroke-opacity=".45" stroke-width="1.5"/><text x="'+(x+w/2)+'" y="'+(y+h/2+4)+'" text-anchor="middle" fill="#fff1c8" font-size="10" font-weight="800">'+label+'</text></g>';
+ let shapes='';
+ if(lesson.category==='edit'){
+  shapes=piece(105,35,190,155,index===1?gold:dim,'СТЕНА')+
+   '<path d="M168 35v155 M232 35v155 M105 86h190 M105 137h190" stroke="#b8a98c" stroke-opacity=".6" stroke-dasharray="4 4"/>'+
+   (index===0?'<rect x="168" y="86" width="64" height="51" fill="'+gold+'" fill-opacity=".42" stroke="'+gold+'" stroke-width="3"/>':
+   index===1?'<rect x="168" y="86" width="64" height="51" fill="'+gold+'" fill-opacity=".65" stroke="'+bright+'" stroke-width="3"/>':
+   index===2?'<path d="M168 86h64v51h-64z" fill="'+gold+'" fill-opacity=".5" stroke="'+bright+'" stroke-width="3"/>':
+   '<path d="M105 35h190v155H105z" fill="none" stroke="'+gold+'" stroke-width="4"/>');
+ }else{
+  shapes=piece(35,145,110,58,index===0?gold:dim,'ПОЛ')+
+   '<path d="M145 145L205 48L265 145Z" fill="'+(index>=1?gold:dim)+'" fill-opacity=".28" stroke="'+(index>=1?gold:dim)+'" stroke-width="3"/>'+
+   piece(265,75,60,128,index>=2?gold:blue,'СТЕНА')+
+   '<path d="M35 145l60 -42 50 42" fill="none" stroke="'+bright+'" stroke-width="2" stroke-dasharray="5 5"/>'+
+   '<circle cx="92" cy="122" r="13" fill="'+gold+'" stroke="#fff1c8" stroke-width="2"/>'+
+   '<path d="M92 137v24m0 -16l-12 10m12 -10l12 10" stroke="#fff1c8" stroke-width="4" stroke-linecap="round"/>';
+  if(lesson.id.includes('tunnel')||lesson.id.includes('box')) shapes+=piece(35,42,110,58,index>=1?gold:dim,'СТЕНА')+piece(145,42,120,58,index>=2?gold:dim,'КРЫША');
+  if(lesson.id.includes('double')||lesson.id.includes('90s')||lesson.id.includes('rush')) shapes+='<path d="M35 145L92 48L149 145M92 145L149 48L206 145" fill="none" stroke="'+(index>=1?gold:dim)+'" stroke-width="7" stroke-linejoin="round"/>';
+ }
+ const stepLabel=['1. СТАРТ','2. ПОСТАВЬ','3. ДОБАВЬ','4. ПОВТОРИ'][index];
+ return '<svg viewBox="0 0 360 230" role="img" aria-label="Схема шага '+(index+1)+' для урока '+lesson.title+'"><defs><linearGradient id="diagBg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#29231a"/><stop offset="1" stop-color="#101216"/></linearGradient></defs><rect x="4" y="4" width="352" height="222" rx="13" fill="url(#diagBg)" stroke="#f4c542" stroke-opacity=".25"/><path d="M25 205h310" stroke="#9c8966" stroke-width="2"/><path d="M25 205l45 -20 45 20 45 -20 45 20 45 -20 45 20" fill="none" stroke="#6b604f" stroke-opacity=".4"/>'+shapes+'<rect x="16" y="14" width="100" height="23" rx="7" fill="#f4c542"/><text x="66" y="29" fill="#17120a" font-size="10" font-weight="950" text-anchor="middle">'+stepLabel+'</text><text x="340" y="215" text-anchor="end" fill="#ffe4a0" font-size="9" font-weight="800">СХЕМА • НЕ ИГРОВОЙ СКРИНШОТ</text></svg>';
+}
+function renderTutorialStep(){
+ if(!activeLesson)return;
+ const i=tutorialStep,info=tutorialDetail(activeLesson,i),total=activeLesson.steps.length;
+ document.getElementById('stepNumber').textContent='ШАГ '+(i+1)+' ИЗ '+total;
+ document.getElementById('stepTitle').textContent=info.title;
+ document.getElementById('stepDetail').textContent=info.detail;
+ document.getElementById('stepTip').textContent='СОВЕТ ТРЕНЕРА: '+info.tip;
+ document.getElementById('tutorialDiagram').innerHTML=tutorialDiagram(activeLesson,i);
+ document.getElementById('diagramCaption').textContent='ВИЗУАЛЬНАЯ СХЕМА • ШАГ '+(i+1);
+ document.getElementById('tutorialCategory').textContent=categoryNames[activeLesson.category].toUpperCase();
+ document.getElementById('tutorialDuration').textContent='ПРИМЕРНО '+activeLesson.time.toUpperCase();
+ document.getElementById('prevStep').disabled=i===0;
+ document.getElementById('nextStep').textContent=i===total-1?'К началу ↻':'Далее →';
+ document.getElementById('stepDots').innerHTML=activeLesson.steps.map((_,n)=>'<button class="step-dot '+(n===i?'active':'')+'" aria-label="Перейти к шагу '+(n+1)+'" onclick="goTutorialStep('+n+')"></button>').join('');
+}
+function changeTutorialStep(delta){if(!activeLesson)return;tutorialStep=(tutorialStep+delta+activeLesson.steps.length)%activeLesson.steps.length;renderTutorialStep()}
+function goTutorialStep(index){tutorialStep=index;renderTutorialStep()}
 function openLesson(id){
  activeLesson=lessons.find(l=>l.id===id);if(!activeLesson)return;
+ tutorialStep=0;
  resetAttempt();
  document.getElementById('timerDisplay').textContent='00:00.0';
  document.getElementById('attemptCount').textContent='0';
@@ -180,6 +274,7 @@ function openLesson(id){
  document.getElementById('modalTitle').textContent=activeLesson.title;
  document.getElementById('modalDescription').textContent=activeLesson.description+' Пройди шаги в игре и возвращайся сюда, чтобы отметить результат.';
  document.getElementById('modalSteps').innerHTML=activeLesson.steps.map(s=>'<li>'+s+'</li>').join('');
+ renderTutorialStep();
  document.getElementById('completeBtn').textContent=completed.includes(id)?'Урок уже пройден ✓':'Отметить урок пройденным ✓';
  document.getElementById('completeBtn').disabled=completed.includes(id);document.getElementById('completeBtn').style.opacity=completed.includes(id)?'.55':'1';
  document.getElementById('modal').classList.add('show');
