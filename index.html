@@ -40,7 +40,7 @@ h1 em,.eyebrow,.text-link{color:#f4c542}.primary{background:linear-gradient(135d
 .tutorial-tag{font-size:10px;font-weight:900;letter-spacing:1px;color:#f4c542;border:1px solid #f4c54255;border-radius:20px;padding:7px 10px}
 .tutorial-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(250px,.9fr);gap:15px;margin:14px 0}
 .diagram-card{background:radial-gradient(circle at 50% 40%,#3a3020,#171719 72%);border:1px solid #f4c54244;border-radius:16px;min-height:260px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:12px}
-.diagram-card iframe{display:block;width:100%;aspect-ratio:16/9;min-height:220px;border:0;border-radius:10px;background:#08090d}
+.diagram-card iframe{display:block;width:100%;aspect-ratio:16/9;min-height:220px;border:0;border-radius:10px;background:#08090d}.gameplay-shot{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid #f4c54255;background:#08090d;margin-bottom:10px}.gameplay-shot-caption{font-size:9px;color:#cbbd9e;text-align:center;margin:0 0 8px;letter-spacing:.8px}
 .diagram-caption{font-size:10px;color:#ffe4a0;text-align:center;letter-spacing:1px;font-weight:900;margin-top:5px}
 .step-instruction{background:#211e19;border:1px solid #ffffff17;border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:center}
 .step-number{color:#f4c542;font-size:10px;letter-spacing:1.5px;font-weight:950}
@@ -99,12 +99,12 @@ h1 em,.eyebrow,.text-link{color:#f4c542}.primary{background:linear-gradient(135d
 <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-top"><span class="eyebrow">УРОК АКАДЕМИИ</span><button class="close" onclick="closeModal()" aria-label="Закрыть">×</button></div><h2 id="modalTitle"></h2><p id="modalDescription"></p><ul id="modalSteps" style="display:none"></ul>
 <div class="tutorial-intro"><span class="tutorial-tag" id="tutorialCategory">ПРАКТИЧЕСКИЙ УРОК</span><span class="tutorial-tag" id="tutorialDuration">10 МИНУТ</span></div>
 <div class="tutorial-layout">
- <div class="diagram-card"><iframe id="tutorialGameplay" title="Реальный игровой процесс Fortnite от первого лица" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe><div class="diagram-caption" id="diagramCaption">FORTNITE GAMEPLAY • ВИД ОТ ПЕРВОГО ЛИЦА</div></div>
+ <div class="diagram-card"><img id="tutorialScreenshot" class="gameplay-shot" src="https://cdn-0001.qstv.on.epicgames.com/yomsONVzLSCayVPjfg/image/landscape_comp.jpeg" alt="Реальный кадр Fortnite: игровой процесс и строительство" loading="lazy"><p class="gameplay-shot-caption" id="screenshotCaption">РЕАЛЬНЫЙ КАДР ИЗ FORTNITE</p><iframe id="tutorialGameplay" title="Встроенный обучающий видеоролик Fortnite" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe><div class="diagram-caption" id="diagramCaption">ВИДЕОУРОК • СМОТРИ И ПОВТОРЯЙ</div></div>
  <div class="step-instruction"><span class="step-number" id="stepNumber">ШАГ 1 ИЗ 4</span><h3 id="stepTitle">Подготовься</h3><p id="stepDetail"></p><div class="coach-tip" id="stepTip"></div></div>
 </div>
 <div class="step-controls"><button type="button" id="prevStep" onclick="changeTutorialStep(-1)">← Назад</button><div class="step-dots" id="stepDots"></div><button type="button" id="nextStep" onclick="changeTutorialStep(1)">Далее →</button></div>
 <div class="tutorial-checklist"><span>✓ Сначала повторяй медленно</span><span>✓ Следи за направлением камеры</span><span>✓ Повтори связку 5–10 раз</span></div>
-<div class="tutorial-video"><div><strong>Видеоурок уже встроен в тренировку</strong><p>Это реальный игровой процесс Fortnite. При переключении шагов плеер переходит к нужному фрагменту техники.</p></div></div>
+<div class="tutorial-video"><div><strong id="videoLessonTitle">Видеоурок Fortnite</strong><p id="videoLessonDescription">Видео воспроизводится прямо здесь. При переходе между шагами открывается подходящий фрагмент.</p></div></div>
 <div class="modal-tools">
  <div class="tool-box"><small>ТАЙМЕР ТРЕНИРОВКИ</small><div class="timer-display" id="timerDisplay">00:00.0</div><div class="tool-actions"><button type="button" onclick="startAttempt()">▶ Старт</button><button type="button" onclick="pauseAttempt()">Ⅱ Пауза</button><button type="button" onclick="finishAttempt()">✓ Результат</button></div><p id="timerStatus">Нажми «Старт», чтобы начать попытку.</p></div>
  <div class="tool-box"><small>ТВОЯ СТАТИСТИКА</small><div class="timer-display" id="attemptCount">0</div><p>попыток в этом уроке</p><p id="bestTime">Лучшее время: —</p><label for="controlType" style="display:block;margin-top:8px;font-size:10px;color:#f4c542;font-weight:900">УПРАВЛЕНИЕ</label><select class="tool-select" id="controlType" onchange="saveControlType()"><option value="keyboard">Клавиатура и мышь</option><option value="controller">Геймпад</option></select><p id="controlHint">Строй: Q • Редактировать: G (пример раскладки)</p></div>
@@ -173,25 +173,25 @@ function renderLessons(filter='build'){
  const visible=lessons.filter(l=>l.category===filter);
  const lessonImages={
  walls:'https://cdn-0001.qstv.on.epicgames.com/yomsONVzLSCayVPjfg/image/landscape_comp.jpeg',
- ramp:'https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/cda4e775-8524-4de7-8c8d-70f54e6b019b/landscape/thumb/thumb-0000000000-1920x1080.jpg',
+ ramp:'https://img.ig-items.com/f_auto%26w_800%26h_800/https%3A/assets.ig-items.com/files/uploads/content_img/71f33e6e-d426-4353-ae04-16863d759a01.jpg',
  'edit-window':'https://cdn.mos.cms.futurecdn.net/mTTwmNTxLWbptsGcf9RTek.png',
- 'edit-box':'https://p19-lemon8-sign-useast5.tiktokcdn-us.com/tos-useast5-v-3931-tx/oMAIgElAtuREoDCftAe7DQ47HqRD1CFDSqMDck~tplv-pyavlv3z7u-text-logo%3AQG1hbmRvdXUw%3Aq75.jpeg?lk3s=c7f08e79&source=lemon8_seo&x-expires=1777334400&x-signature=YAq2U87w7ugClJ5pVC2aprcHcE%3D',
- piece:'https://cdn-0001.qstv.on.epicgames.com/KQIxKOEPrUqpPAcVIf/image/landscape_comp.jpeg',
- warmup:'https://cdn-0001.qstv.on.epicgames.com/HWOjrHeVmkWyGHbgio/image/landscape_comp.jpeg',
- '90s':'https://pbs.twimg.com/ext_tw_video_thumb/1276419008632221696/pu/img/7TPMpD8E_JpkATPH.jpg',
- 'ramp-rush':'https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/e93b75bf-fa63-44fc-a0bf-c3b41217b18b/landscape/thumb/thumb-0000000000-1920x1080.jpg',
- 'double-ramp':'https://imagenes.hobbyconsolas.com/files/image_1920_1080/uploads/imagenes/2023/04/25/6900da4e311af.jpeg',
- 'protected-rush':'https://staticg.sportskeeda.com/editor/2023/01/96b2b-16733566335780-1920.jpg?w=1045',
- tunnel:'https://staticg.sportskeeda.com/editor/2023/01/423ff-16733576689784-1920.jpg?w=1600',
- 'side-jump':'https://cdn-ak.f.st-hatena.com/images/fotolife/o/ookamimantarou/20220621/20220621105631.jpg',
- 'highwall-retake':'https://staticg.sportskeeda.com/editor/2023/01/96b2b-16733566335780-1920.jpg?w=1045',
+ 'edit-box':'https://pbs.twimg.com/ext_tw_video_thumb/1609641119381323776/pu/img/7Ozy7pf79T2lsNIm.jpg',
+ piece:'https://media.esports.gg/uploads/2021/10/Right-hand-window-968x544.png',
+ warmup:'https://cdn-0001.qstv.on.epicgames.com/KQIxKOEPrUqpPAcVIf/image/landscape_comp.jpeg',
+ '90s':'https://img.ig-items.com/f_auto%26w_800%26h_800/https%3A/assets.ig-items.com/files/uploads/content_img/71f33e6e-d426-4353-ae04-16863d759a01.jpg',
+ 'ramp-rush':'https://img.ig-items.com/f_auto%26w_800%26h_800/https%3A/assets.ig-items.com/files/uploads/content_img/71f33e6e-d426-4353-ae04-16863d759a01.jpg',
+ 'double-ramp':'https://cdn-0001.qstv.on.epicgames.com/KQIxKOEPrUqpPAcVIf/image/landscape_comp.jpeg',
+ 'protected-rush':'https://cdn-0001.qstv.on.epicgames.com/yomsONVzLSCayVPjfg/image/landscape_comp.jpeg',
+ tunnel:'https://pbs.twimg.com/amplify_video_thumb/1999373858730835975/img/PvF01ux2hLdWzkrj.jpg',
+ 'side-jump':'https://pbs.twimg.com/amplify_video_thumb/2003203764438634496/img/BHIJ-Pju3GpWqEh3.jpg',
+ 'highwall-retake':'https://img.ig-items.com/f_auto%26w_800%26h_800/https%3A/assets.ig-items.com/files/uploads/content_img/71f33e6e-d426-4353-ae04-16863d759a01.jpg',
  'floor-cone':'https://cdn-0001.qstv.on.epicgames.com/KQIxKOEPrUqpPAcVIf/image/landscape_comp.jpeg',
  'box-build':'https://cdn-0001.qstv.on.epicgames.com/yomsONVzLSCayVPjfg/image/landscape_comp.jpeg',
  'double-edit':'https://cdn.mos.cms.futurecdn.net/mTTwmNTxLWbptsGcf9RTek.png',
- 'peanut-butter':'https://p19-lemon8-sign-useast5.tiktokcdn-us.com/tos-useast5-v-3931-tx/oMAIgElAtuREoDCftAe7DQ47HqRD1CFDSqMDck~tplv-pyavlv3z7u-text-logo%3AQG1hbmRvdXUw%3Aq75.jpeg?lk3s=c7f08e79&source=lemon8_seo&x-expires=1777334400&x-signature=YAq2U87w7ugClJ5pVC2aprcHcE%3D',
- 'mongraal-classic':'https://static-cdn.jtvnw.net/twitch-clips-thumbnails-prod/RockyThoughtfulArmadilloWOOP-28P5mwwOdQ0Gng32/4cd57137-6020-4252-854f-7636ad93ddfc/preview.jpg',
- 'piece-trap':'https://cdn-0001.qstv.on.epicgames.com/KQIxKOEPrUqpPAcVIf/image/landscape_comp.jpeg',
- 'protected-edit':'https://cdn-0001.qstv.on.epicgames.com/yomsONVzLSCayVPjfg/image/landscape_comp.jpeg'
+ 'peanut-butter':'https://media.esports.gg/uploads/2021/10/Right-hand-window-968x544.png',
+ 'mongraal-classic':'https://pbs.twimg.com/ext_tw_video_thumb/1609641119381323776/pu/img/7Ozy7pf79T2lsNIm.jpg',
+ 'piece-trap':'https://cdn-0001.qstv.on.epicgames.com/yomsONVzLSCayVPjfg/image/landscape_comp.jpeg',
+ 'protected-edit':'https://pbs.twimg.com/amplify_video_thumb/1999373858730835975/img/PvF01ux2hLdWzkrj.jpg'
  };
  grid.innerHTML=visible.map(l=>'<article class="lesson"><div class="lesson-visual"><img class="lesson-photo" src="'+(lessonImages[l.id]||lessonImages.walls)+'" alt="Кадр игрового процесса Fortnite — '+l.title+'" loading="lazy"><span class="level">'+l.level+'</span><span class="visual-caption">FORTNITE • TRAINING</span></div><div class="lesson-body"><div class="lesson-meta"><span>'+categoryNames[l.category]+'</span><span>'+l.time+'</span></div><h3>'+l.title+'</h3><p>'+l.description+'</p><div class="lesson-foot"><span>'+(completed.includes(l.id)?'✓ Пройдено':'Практический урок')+'</span><button class="small-btn" data-lesson="'+l.id+'" onclick="openLesson(this.dataset.lesson)">'+(completed.includes(l.id)?'Повторить':'Открыть урок')+' →</button></div></div></article>').join('');
 }
@@ -243,16 +243,45 @@ function tutorialDiagram(lesson,index){
  const stepLabel=['1. СТАРТ','2. ПОСТАВЬ','3. ДОБАВЬ','4. ПОВТОРИ'][index];
  return '<svg viewBox="0 0 360 230" role="img" aria-label="Схема шага '+(index+1)+' для урока '+lesson.title+'"><defs><linearGradient id="diagBg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#29231a"/><stop offset="1" stop-color="#101216"/></linearGradient></defs><rect x="4" y="4" width="352" height="222" rx="13" fill="url(#diagBg)" stroke="#f4c542" stroke-opacity=".25"/><path d="M25 205h310" stroke="#9c8966" stroke-width="2"/><path d="M25 205l45 -20 45 20 45 -20 45 20 45 -20 45 20" fill="none" stroke="#6b604f" stroke-opacity=".4"/>'+shapes+'<rect x="16" y="14" width="100" height="23" rx="7" fill="#f4c542"/><text x="66" y="29" fill="#17120a" font-size="10" font-weight="950" text-anchor="middle">'+stepLabel+'</text><text x="340" y="215" text-anchor="end" fill="#ffe4a0" font-size="9" font-weight="800">СХЕМА • НЕ ИГРОВОЙ СКРИНШОТ</text></svg>';
 }
-function tutorialVideoFor(lesson,index){
- const chapters={
-  walls:385,ramp:48,'edit-window':187,'edit-box':385,piece:544,warmup:16,
-  '90s':75,'ramp-rush':48,'double-ramp':75,'protected-rush':48,
-  tunnel:331,'side-jump':246,'highwall-retake':417,'floor-cone':187,
-  'box-build':385,'double-edit':187,'peanut-butter':187,
-  'mongraal-classic':544,'piece-trap':544,'protected-edit':187
+function tutorialMediaFor(lesson,index){
+ const media={
+  walls:{id:'nWRFaaHUZZ0',start:[0,20,45,75],title:'Базовое строительство — руководство для новичков'},
+  ramp:{id:'nWRFaaHUZZ0',start:[133,150,165,180],title:'Ramp Rush — обучение строительству'},
+  'edit-window':{id:'nWRFaaHUZZ0',start:[326,345,365,390],title:'Основы редактирования Fortnite'},
+  'edit-box':{id:'nWRFaaHUZZ0',start:[390,405,420,435],title:'Редактирование и выход из бокса'},
+  piece:{id:'Uyxfg--98OY',start:[10,51,95,124],title:'Piece Control — контроль пространства'},
+  warmup:{id:'cLu0kUHPLkw',start:[0,24,94,114],title:'Free Build — тренировочная разминка'},
+  '90s':{id:'nWRFaaHUZZ0',start:[193,205,220,240],title:'90s — быстрый набор высоты'},
+  'ramp-rush':{id:'nWRFaaHUZZ0',start:[133,145,160,180],title:'Ramp Rush — пошаговая техника'},
+  'double-ramp':{id:'cLu0kUHPLkw',start:[231,250,265,280],title:'Highground retakes и двойные подъёмы'},
+  'protected-rush':{id:'nWRFaaHUZZ0',start:[265,280,295,310],title:'Защищённый Ramp Rush'},
+  tunnel:{id:'hUaYrq1u2gg',start:[295,315,335,355],title:'Tunneling — безопасное продвижение'},
+  'side-jump':{id:'hUaYrq1u2gg',start:[255,265,275,285],title:'Side Jumps — боковые прыжки'},
+  'highwall-retake':{id:'cLu0kUHPLkw',start:[231,275,317,371],title:'Highground retakes — возврат высоты'},
+  'floor-cone':{id:'Uyxfg--98OY',start:[95,124,176,217],title:'Piece Control — полы и конусы'},
+  'box-build':{id:'Uyxfg--98OY',start:[51,95,124,150],title:'Boxing — контроль коробки'},
+  'double-edit':{id:'nWRFaaHUZZ0',start:[326,345,365,390],title:'Редактирование — последовательные edits'},
+  'peanut-butter':{id:'nWRFaaHUZZ0',start:[345,365,390,405],title:'Диагональное окно и углы атаки'},
+  'mongraal-classic':{id:'Uyxfg--98OY',start:[51,95,124,176],title:'Piece Control — атака через постройки'},
+  'piece-trap':{id:'Uyxfg--98OY',start:[95,124,176,217],title:'Piece Control — захват клеток'},
+  'protected-edit':{id:'nWRFaaHUZZ0',start:[345,365,390,405],title:'Редактирование и безопасный угол'}
  };
- const start=(chapters[lesson.id]||16)+index*8;
- return 'https://www.youtube-nocookie.com/embed/N6_gmCPh39M?start='+start+'&rel=0&modestbranding=1';
+ const selected=media[lesson.id]||media.walls;
+ return {url:'https://www.youtube-nocookie.com/embed/'+selected.id+'?start='+selected.start[Math.min(index,selected.start.length-1)]+'&rel=0&modestbranding=1',title:selected.title};
+}
+function tutorialScreenshotFor(lesson){
+ const shots={
+  edit:'https://cdn.mos.cms.futurecdn.net/mTTwmNTxLWbptsGcf9RTek.png',
+  fight:'https://media.esports.gg/uploads/2021/10/Right-hand-window-968x544.png',
+  build:'https://cdn-0001.qstv.on.epicgames.com/yomsONVzLSCayVPjfg/image/landscape_comp.jpeg'
+ };
+ const specific={
+  ramp:'https://img.ig-items.com/f_auto%26w_800%26h_800/https%3A/assets.ig-items.com/files/uploads/content_img/71f33e6e-d426-4353-ae04-16863d759a01.jpg',
+  '90s':'https://img.ig-items.com/f_auto%26w_800%26h_800/https%3A/assets.ig-items.com/files/uploads/content_img/71f33e6e-d426-4353-ae04-16863d759a01.jpg',
+  'side-jump':'https://pbs.twimg.com/amplify_video_thumb/2003203764438634496/img/BHIJ-Pju3GpWqEh3.jpg',
+  tunnel:'https://pbs.twimg.com/amplify_video_thumb/1999373858730835975/img/PvF01ux2hLdWzkrj.jpg'
+ };
+ return specific[lesson.id]||shots[lesson.category]||shots.build;
 }
 function renderTutorialStep(){
  if(!activeLesson)return;
@@ -261,8 +290,15 @@ function renderTutorialStep(){
  document.getElementById('stepTitle').textContent=info.title;
  document.getElementById('stepDetail').textContent=info.detail;
  document.getElementById('stepTip').textContent='СОВЕТ ТРЕНЕРА: '+info.tip;
- document.getElementById('tutorialGameplay').src=tutorialVideoFor(activeLesson,i);
- document.getElementById('diagramCaption').textContent='РЕАЛЬНЫЙ ГЕЙМПЛЕЙ • ФРАГМЕНТ ДЛЯ ШАГА '+(i+1);
+ const media=tutorialMediaFor(activeLesson,i);
+ document.getElementById('tutorialGameplay').src=media.url;
+ document.getElementById('videoLessonTitle').textContent=media.title;
+ document.getElementById('videoLessonDescription').textContent='Встроенный ролик YouTube. Фрагмент начинается примерно с '+media.url.match(/start=(\\d+)/)?.[1]+' секунды. Видео можно развернуть на весь экран.';
+ const shot=tutorialScreenshotFor(activeLesson);
+ document.getElementById('tutorialScreenshot').src=shot;
+ document.getElementById('tutorialScreenshot').alt='Реальный кадр Fortnite для урока: '+activeLesson.title;
+ document.getElementById('screenshotCaption').textContent='ИГРОВОЙ КАДР • '+activeLesson.title.toUpperCase();
+ document.getElementById('diagramCaption').textContent='ВСТРОЕННОЕ ВИДЕО • ШАГ '+(i+1);
  document.getElementById('tutorialCategory').textContent=categoryNames[activeLesson.category].toUpperCase();
  document.getElementById('tutorialDuration').textContent='ПРИМЕРНО '+activeLesson.time.toUpperCase();
  document.getElementById('prevStep').disabled=i===0;
