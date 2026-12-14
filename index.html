@@ -293,7 +293,7 @@ function renderTutorialStep(){
  const media=tutorialMediaFor(activeLesson,i);
  document.getElementById('tutorialGameplay').src=media.url;
  document.getElementById('videoLessonTitle').textContent=media.title;
- document.getElementById('videoLessonDescription').textContent='Встроенный ролик YouTube. Фрагмент начинается примерно с '+media.url.match(/start=(\\d+)/)?.[1]+' секунды. Видео можно развернуть на весь экран.';
+ document.getElementById('videoLessonDescription').textContent='Встроенный ролик YouTube. Фрагмент начинается примерно с '+media.url.split('start=')[1].split('&')[0]+' секунды. Видео можно развернуть на весь экран.';
  const shot=tutorialScreenshotFor(activeLesson);
  document.getElementById('tutorialScreenshot').src=shot;
  document.getElementById('tutorialScreenshot').alt='Реальный кадр Fortnite для урока: '+activeLesson.title;
