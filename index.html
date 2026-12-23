@@ -59,6 +59,15 @@ h1 em,.eyebrow,.text-link{color:#f4c542}.primary{background:linear-gradient(135d
 .tutorial-video p{font-size:11px;color:#bdb2a2;margin:3px 0 0}
 .tutorial-video a{color:#f4c542;font-weight:900;font-size:11px;text-decoration:none;white-space:nowrap}
 @media(max-width:680px){.tutorial-layout{grid-template-columns:1fr}.diagram-card{min-height:210px}.step-instruction h3{font-size:18px}.modal{padding:17px}.tutorial-video{align-items:flex-start;flex-direction:column}}
+
+.lesson-title-row{display:flex;align-items:center;gap:11px;margin:12px 0 8px;min-height:54px}
+.lesson-title-row h3{margin:0!important;line-height:1.2}
+.lesson-3d-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#46351f,#171719);border:1px solid #e8b44a66;box-shadow:inset 0 1px #fff2,0 5px 13px #0007}
+.lesson-3d-icon svg{width:42px;height:42px;filter:drop-shadow(0 3px 3px #0009)}
+.lesson-3d-icon .top{fill:#ffe08a;stroke:#fff0bd;stroke-width:1.3;stroke-linejoin:round}
+.lesson-3d-icon .side{fill:#b9751d;stroke:#f6c75c;stroke-width:1.2;stroke-linejoin:round}
+.lesson-3d-icon .dark{fill:#674015;stroke:#e6ad45;stroke-width:1.2;stroke-linejoin:round}
+.lesson-3d-icon .accent{fill:#f4c542;stroke:#fff0bd;stroke-width:1.2;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -168,6 +177,23 @@ function finishAttempt(){if(!activeLesson||attempts===0)return;pauseAttempt();co
 function resetAttempt(){if(timerInterval)clearInterval(timerInterval);timerInterval=null;timerSeconds=0;attempts=0}
 function saveControlType(){const type=document.getElementById('controlType').value;localStorage.setItem('ba_control_type',type);document.getElementById('controlHint').textContent=type==='controller'?'Геймпад: используй назначенные в Fortnite кнопки строительства и редактирования.':'Клавиатура: проверь свои назначения клавиш в настройках Fortnite.'}
 
+
+function lessonIconSvg(type){
+ const paths={
+ wall:'<path class="top" d="m8 14 14-8 14 8-14 8z"/><path class="side" d="m8 14 14 8v17L8 31z"/><path class="dark" d="m22 22 14-8v17l-14 8z"/>',
+ stairs:'<path class="dark" d="M7 36h8v-7h8v-7h8v-7h7v21z"/><path class="top" d="M7 36h8v-7h8v-7h8v-7h7v5h-4v7h-8v7h-8v7H7z"/>',
+ edit:'<path class="side" d="m8 30 18-18 8 8-18 18H8z"/><path class="accent" d="m26 12 5-5 8 8-5 5z"/>',
+ box:'<path class="top" d="m22 6 15 9-15 9-15-9z"/><path class="side" d="m7 15 15 9v17L7 32z"/><path class="dark" d="m22 24 15-9v17l-15 9z"/>',
+ target:'<circle class="dark" cx="22" cy="22" r="16"/><circle class="top" cx="22" cy="22" r="10"/><circle class="accent" cx="22" cy="22" r="4"/>',
+ shield:'<path class="side" d="M22 5 37 12v11c0 9-7 15-15 19C14 38 7 32 7 23V12z"/><path class="top" d="m22 5 15 7-15 7-15-7z"/>',
+ tunnel:'<path class="dark" d="M7 37V22a15 15 0 0 1 30 0v15h-7V22a8 8 0 0 0-16 0v15z"/><path class="top" d="M7 22a15 15 0 0 1 30 0l-7 3a8 8 0 0 0-16 0z"/>',
+ cone:'<path class="side" d="m22 6 17 31H5z"/><path class="top" d="m22 6 8 15H14z"/>',
+ jump:'<path class="top" d="m7 30 12-12 8 8-12 12z"/><path class="side" d="m19 18 8-8 8 8-8 8z"/>'
+ };
+ const key=paths[type]?type:(type.toLowerCase().includes('stair')?'stairs':type.toLowerCase().includes('edit')?'edit':type.toLowerCase().includes('shield')?'shield':type.toLowerCase().includes('tunnel')?'tunnel':type.toLowerCase().includes('jump')?'jump':type.toLowerCase().includes('cone')?'cone':type.toLowerCase().includes('target')?'target':type.toLowerCase().includes('box')?'box':type.toLowerCase().includes('wall')?'wall':'stairs');
+ return '<svg viewBox="0 0 44 44" aria-hidden="true">'+paths[key]+'</svg>';
+}
+
 function renderLessons(filter='build'){
  const grid=document.getElementById('lessonGrid');
  const visible=lessons.filter(l=>l.category===filter);
@@ -193,7 +219,7 @@ function renderLessons(filter='build'){
  'piece-trap':'https://cdn-0001.qstv.on.epicgames.com/yomsONVzLSCayVPjfg/image/landscape_comp.jpeg',
  'protected-edit':'https://pbs.twimg.com/amplify_video_thumb/1999373858730835975/img/PvF01ux2hLdWzkrj.jpg'
  };
- grid.innerHTML=visible.map(l=>'<article class="lesson"><div class="lesson-visual"><img class="lesson-photo" src="'+(lessonImages[l.id]||lessonImages.walls)+'" alt="Кадр игрового процесса Fortnite — '+l.title+'" loading="lazy"><span class="level">'+l.level+'</span><span class="visual-caption">FORTNITE • TRAINING</span></div><div class="lesson-body"><div class="lesson-meta"><span>'+categoryNames[l.category]+'</span><span>'+l.time+'</span></div><h3>'+l.title+'</h3><p>'+l.description+'</p><div class="lesson-foot"><span>'+(completed.includes(l.id)?'✓ Пройдено':'Практический урок')+'</span><button class="small-btn" data-lesson="'+l.id+'" onclick="openLesson(this.dataset.lesson)">'+(completed.includes(l.id)?'Повторить':'Открыть урок')+' →</button></div></div></article>').join('');
+ grid.innerHTML=visible.map(l=>'<article class="lesson"><div class="lesson-visual"><img class="lesson-photo" src="'+(lessonImages[l.id]||lessonImages.walls)+'" alt="Кадр игрового процесса Fortnite — '+l.title+'" loading="lazy"><span class="level">'+l.level+'</span><span class="visual-caption">FORTNITE • TRAINING</span></div><div class="lesson-body"><div class="lesson-meta"><span>'+categoryNames[l.category]+'</span><span>'+l.time+'</span></div><div class="lesson-title-row"><span class="lesson-3d-icon" aria-hidden="true">'+lessonIconSvg(l.icon)+'</span><h3>'+l.title+'</h3></div><p>'+l.description+'</p><div class="lesson-foot"><span>'+(completed.includes(l.id)?'✓ Пройдено':'Практический урок')+'</span><button class="small-btn" data-lesson="'+l.id+'" onclick="openLesson(this.dataset.lesson)">'+(completed.includes(l.id)?'Повторить':'Открыть урок')+' →</button></div></div></article>').join('');
 }
 function updateProgress(){
  const done=lessons.filter(l=>completed.includes(l.id)).length;const pct=Math.round(done/lessons.length*100);
