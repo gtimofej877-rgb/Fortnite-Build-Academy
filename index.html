@@ -68,6 +68,16 @@ h1 em,.eyebrow,.text-link{color:#f4c542}.primary{background:linear-gradient(135d
 .lesson-3d-icon .side{fill:#b9751d;stroke:#f6c75c;stroke-width:1.2;stroke-linejoin:round}
 .lesson-3d-icon .dark{fill:#674015;stroke:#e6ad45;stroke-width:1.2;stroke-linejoin:round}
 .lesson-3d-icon .accent{fill:#f4c542;stroke:#fff0bd;stroke-width:1.2;stroke-linejoin:round}
+
+/* ANIMATED STEP DIAGRAMS — no external video player required */
+.tutorial-animation{width:100%;aspect-ratio:16/9;min-height:220px;border:1px solid #f4c54255;border-radius:10px;overflow:hidden;background:#101216;display:grid;place-items:center}
+.tutorial-animation svg{width:100%;height:100%;display:block}
+.tutorial-animation svg g,.tutorial-animation svg path,.tutorial-animation svg rect,.tutorial-animation svg circle{animation:diagramFade .8s ease-out both}
+.tutorial-animation svg circle{animation:diagramPulse 1.8s ease-in-out infinite}
+@keyframes diagramFade{from{opacity:.15}to{opacity:1}}
+@keyframes diagramPulse{0%,100%{opacity:.45}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.tutorial-animation *{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -108,7 +118,7 @@ h1 em,.eyebrow,.text-link{color:#f4c542}.primary{background:linear-gradient(135d
 <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-top"><span class="eyebrow">УРОК АКАДЕМИИ</span><button class="close" onclick="closeModal()" aria-label="Закрыть">×</button></div><h2 id="modalTitle"></h2><p id="modalDescription"></p><ul id="modalSteps" style="display:none"></ul>
 <div class="tutorial-intro"><span class="tutorial-tag" id="tutorialCategory">ПРАКТИЧЕСКИЙ УРОК</span><span class="tutorial-tag" id="tutorialDuration">10 МИНУТ</span></div>
 <div class="tutorial-layout">
- <div class="diagram-card"><img id="tutorialScreenshot" class="gameplay-shot" src="https://cdn-0001.qstv.on.epicgames.com/yomsONVzLSCayVPjfg/image/landscape_comp.jpeg" alt="Реальный кадр Fortnite: игровой процесс и строительство" loading="lazy"><p class="gameplay-shot-caption" id="screenshotCaption">РЕАЛЬНЫЙ КАДР ИЗ FORTNITE</p><iframe id="tutorialGameplay" title="Встроенный обучающий видеоролик Fortnite" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe><div class="diagram-caption" id="diagramCaption">ВИДЕОУРОК • СМОТРИ И ПОВТОРЯЙ</div></div>
+ <div class="diagram-card"><img id="tutorialScreenshot" class="gameplay-shot" src="https://cdn-0001.qstv.on.epicgames.com/yomsONVzLSCayVPjfg/image/landscape_comp.jpeg" alt="Реальный кадр Fortnite: игровой процесс и строительство" loading="lazy"><p class="gameplay-shot-caption" id="screenshotCaption">РЕАЛЬНЫЙ КАДР ИЗ FORTNITE</p><div id="tutorialAnimation" class="tutorial-animation" role="img" aria-label="Анимированная схема строительства Fortnite"></div><div class="diagram-caption" id="diagramCaption">ВИДЕОУРОК • СМОТРИ И ПОВТОРЯЙ</div></div>
  <div class="step-instruction"><span class="step-number" id="stepNumber">ШАГ 1 ИЗ 4</span><h3 id="stepTitle">Подготовься</h3><p id="stepDetail"></p><div class="coach-tip" id="stepTip"></div></div>
 </div>
 <div class="step-controls"><button type="button" id="prevStep" onclick="changeTutorialStep(-1)">← Назад</button><div class="step-dots" id="stepDots"></div><button type="button" id="nextStep" onclick="changeTutorialStep(1)">Далее →</button></div>
@@ -316,15 +326,14 @@ function renderTutorialStep(){
  document.getElementById('stepTitle').textContent=info.title;
  document.getElementById('stepDetail').textContent=info.detail;
  document.getElementById('stepTip').textContent='СОВЕТ ТРЕНЕРА: '+info.tip;
- const media=tutorialMediaFor(activeLesson,i);
- document.getElementById('tutorialGameplay').src=media.url;
- document.getElementById('videoLessonTitle').textContent=media.title;
- document.getElementById('videoLessonDescription').textContent='Встроенный ролик YouTube. Фрагмент начинается примерно с '+media.url.split('start=')[1].split('&')[0]+' секунды. Видео можно развернуть на весь экран.';
+ document.getElementById('tutorialAnimation').innerHTML=tutorialDiagram(activeLesson,i);
+ document.getElementById('videoLessonTitle').textContent='Анимированная схема: '+activeLesson.title;
+ document.getElementById('videoLessonDescription').textContent='Схема обновляется автоматически при переключении шагов. Она показывает порядок элементов без YouTube и стороннего видеоплеера.';
  const shot=tutorialScreenshotFor(activeLesson);
  document.getElementById('tutorialScreenshot').src=shot;
  document.getElementById('tutorialScreenshot').alt='Реальный кадр Fortnite для урока: '+activeLesson.title;
  document.getElementById('screenshotCaption').textContent='ИГРОВОЙ КАДР • '+activeLesson.title.toUpperCase();
- document.getElementById('diagramCaption').textContent='ВСТРОЕННОЕ ВИДЕО • ШАГ '+(i+1);
+ document.getElementById('diagramCaption').textContent='АНИМИРОВАННАЯ СХЕМА • ШАГ '+(i+1);
  document.getElementById('tutorialCategory').textContent=categoryNames[activeLesson.category].toUpperCase();
  document.getElementById('tutorialDuration').textContent='ПРИМЕРНО '+activeLesson.time.toUpperCase();
  document.getElementById('prevStep').disabled=i===0;
